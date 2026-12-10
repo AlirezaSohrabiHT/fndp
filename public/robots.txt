@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fndp.ir/sitemap.xml
