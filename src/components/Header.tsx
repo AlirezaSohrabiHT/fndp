@@ -3,40 +3,31 @@ import { Menu, X } from "lucide-react";
 import logo from "../assets/logo.jpg";
 
 const NAV_LINKS = [
-  { href: "#about", label: "درباره فرداد" },
   { href: "#services", label: "خدمات" },
   { href: "#products", label: "سامانه کدگذاری" },
-  { href: "#standards", label: "چرا فرداد نیرو" },
+  { href: "#standards", label: "استانداردها" },
   { href: "#faq", label: "سوالات متداول" },
-  { href: "#contact", label: "تماس با ما" },
+  { href: "#contact", label: "تماس" },
 ];
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-[2000px] items-center justify-between px-6 py-3.5 lg:px-10">
+    <header className="sticky top-0 z-50 border-b border-border bg-paper/95 backdrop-blur-md">
+      <div className="mx-auto flex h-[72px] max-w-[2000px] items-center justify-between px-6 lg:px-10">
         {/* Brand */}
-        <a
-          href="#about"
-          className="group flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700"
-        >
-          <div className="h-10 w-10 overflow-hidden rounded-lg border border-slate-200 bg-slate-100 transition-transform duration-300 group-hover:scale-105">
+        <a href="#about" className="flex items-center gap-3 rounded-lg">
+          <div className="h-9 w-9 overflow-hidden rounded-lg border border-border bg-ink">
             <img
               src={logo}
-              alt="لوگوی فرداد - شرکت فرداد نیرو داده پردازان"
+              alt="لوگوی فرداد، شرکت فرداد نیرو داده پردازان"
               className="h-full w-full object-cover"
-              width={40}
-              height={40}
+              width={36}
+              height={36}
             />
           </div>
-          <div className="flex flex-col leading-tight">
-            <span className="text-base font-bold text-[#071a2b] transition-colors duration-200 group-hover:text-blue-800">
-              فرداد <span className="font-medium text-slate-600">| فرداد نیرو</span>
-            </span>
-            <span className="text-xs text-slate-500">شرکت فرداد نیرو داده پردازان</span>
-          </div>
+          <span className="text-[16px] font-semibold text-ink">فرداد نیرو</span>
         </a>
 
         {/* Desktop Nav */}
@@ -46,20 +37,24 @@ export default function Header() {
               <li key={href}>
                 <a
                   href={href}
-                  className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-all duration-200 hover:bg-slate-100 hover:text-[#071a2b]"
+                  className="inline-flex h-9 items-center rounded-lg px-3.5 text-[14px] font-medium text-ink-secondary transition-colors duration-150 hover:bg-surface-raised hover:text-ink"
                 >
                   {label}
                 </a>
               </li>
             ))}
           </ul>
+        </nav>
+
+        {/* Desktop CTA */}
+        <div className="hidden items-center lg:flex">
           <a
             href="#contact"
-            className="mr-3 rounded-lg bg-[#071a2b] px-4 py-2 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-900 hover:shadow-md"
+            className="inline-flex h-10 items-center rounded-lg bg-ink px-4 text-[14px] font-medium text-dark-text transition-[background-color,transform] duration-150 hover:bg-ink-hover active:scale-[0.98] motion-reduce:transition-none"
           >
             درخواست مشاوره
           </a>
-        </nav>
+        </div>
 
         {/* Mobile Menu Button */}
         <button
@@ -67,10 +62,14 @@ export default function Header() {
           aria-label={isOpen ? "بستن منو" : "باز کردن منو"}
           aria-expanded={isOpen}
           aria-controls="mobile-nav"
-          className="rounded-lg border border-slate-200 p-2 text-slate-700 transition-colors duration-200 hover:bg-slate-100 lg:hidden"
+          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-border text-ink-secondary transition-colors duration-150 hover:bg-surface-raised hover:text-ink lg:hidden"
           onClick={() => setIsOpen(!isOpen)}
         >
-          {isOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+          {isOpen ? (
+            <X size={18} strokeWidth={1.5} aria-hidden="true" />
+          ) : (
+            <Menu size={18} strokeWidth={1.5} aria-hidden="true" />
+          )}
         </button>
       </div>
 
@@ -79,7 +78,7 @@ export default function Header() {
         <nav
           id="mobile-nav"
           aria-label="منوی موبایل"
-          className="border-t border-slate-200 bg-white px-6 py-4 lg:hidden"
+          className="border-t border-border bg-paper px-6 py-4 lg:hidden"
         >
           <ul className="flex flex-col gap-1">
             {NAV_LINKS.map(({ href, label }) => (
@@ -87,12 +86,21 @@ export default function Header() {
                 <a
                   href={href}
                   onClick={() => setIsOpen(false)}
-                  className="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 transition-colors duration-200 hover:bg-slate-100 hover:text-[#071a2b]"
+                  className="flex h-10 items-center rounded-lg px-3 text-[14px] font-medium text-ink-secondary transition-colors duration-150 hover:bg-surface-raised hover:text-ink"
                 >
                   {label}
                 </a>
               </li>
             ))}
+            <li className="pt-2">
+              <a
+                href="#contact"
+                onClick={() => setIsOpen(false)}
+                className="flex h-10 items-center justify-center rounded-lg bg-ink px-4 text-[14px] font-medium text-dark-text transition-colors duration-150 hover:bg-ink-hover"
+              >
+                درخواست مشاوره
+              </a>
+            </li>
           </ul>
         </nav>
       )}

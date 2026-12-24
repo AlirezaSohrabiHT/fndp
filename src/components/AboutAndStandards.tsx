@@ -1,15 +1,15 @@
-import { ShieldCheck, Cpu, Map, Headphones, ArrowLeft } from "lucide-react";
+import { ShieldCheck, Cpu, Map, Headphones } from "lucide-react";
 
 const ADVANTAGES = [
   {
     icon: ShieldCheck,
     title: "انطباق کامل با استانداردهای توانیر",
-    desc: "تمامی خروجی‌های کدگذاری و لایه‌های ژئودیتابیس در فرداد نیرو دقیقاً بر اساس آخرین دستورالعمل‌های شرکت توانیر تولید و کنترل می‌شوند.",
+    desc: "تمامی خروجی‌های کدگذاری و لایه‌های ژئودیتابیس در فرداد نیرو بر اساس آخرین دستورالعمل‌های شرکت توانیر تولید و کنترل می‌شوند.",
   },
   {
     icon: Cpu,
     title: "اتوماسیون و حذف خطای انسانی",
-    desc: "جایگزینی ورود دستی و زمان‌بر داده‌ها با الگوریتم‌های اعتبارسنجی هوشمند در سامانه کدگذاری آنلاین تجهیزات فرداد.",
+    desc: "جایگزینی ورود دستی و زمان‌بر داده‌ها با قواعد اعتبارسنجی خودکار در سامانه کدگذاری آنلاین تجهیزات فرداد.",
   },
   {
     icon: Map,
@@ -25,49 +25,49 @@ const ADVANTAGES = [
 
 export default function AboutAndStandards() {
   return (
-    <section id="standards" className="border-y border-slate-200 bg-white py-20">
+    <section
+      id="standards"
+      className="border-b border-border bg-surface py-20 lg:py-24"
+    >
       <div className="mx-auto max-w-[2000px] px-6 lg:px-10">
-        <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            <span className="text-xs font-semibold text-blue-700">چرا فرداد نیرو؟</span>
-            <h2 className="mt-1 text-2xl font-bold text-[#071a2b] sm:text-3xl">
-              مزیت مهندسی فرداد در پروژه‌های برق و GIS
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:items-start lg:gap-16">
+          {/* Start (Right in RTL): Sticky Editorial Manifesto */}
+          <div className="lg:sticky lg:top-28">
+            <h2 className="text-2xl font-semibold leading-[1.35] text-ink sm:text-3xl lg:text-4xl">
+              مزیت مهندسی فرداد در پروژه‌های برق و <bdi>GIS</bdi>
             </h2>
-            <p className="mt-3 text-sm leading-7 text-slate-600 sm:text-base">
-              <strong className="font-semibold text-slate-900">فرداد</strong> (شرکت فرداد نیرو داده پردازان)
-              با تمرکز بر هوشمندسازی زیرساخت‌های انرژی، فاصله میان داده‌های میدانی، نرم‌افزارهای GIS و
+
+            <p className="mt-4 max-w-xl text-[15px] leading-8 text-ink-secondary sm:text-[16px]">
+              شرکت فرداد نیرو داده پردازان با تمرکز بر هوشمندسازی زیرساخت‌های
+              انرژی، فاصله میان داده‌های میدانی، نرم‌افزارهای <bdi>GIS</bdi> و
               استانداردهای اجرایی صنعت برق را از میان برمی‌دارد.
             </p>
           </div>
 
-          <a
-            href="#contact"
-            className="group inline-flex w-fit items-center gap-2 rounded-lg border border-slate-300 bg-slate-50 px-5 py-2.5 text-sm font-semibold text-[#071a2b] transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-400 hover:bg-blue-50"
-          >
-            دریافت مشاوره تخصصی
-            <ArrowLeft
-              size={16}
-              aria-hidden="true"
-              className="transition-transform duration-300 group-hover:-translate-x-1"
-            />
-          </a>
-        </div>
-
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {ADVANTAGES.map((item) => (
-            <div
-              key={item.title}
-              className="group rounded-2xl border border-slate-200 bg-slate-50/70 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:bg-white hover:shadow-lg"
-            >
-              <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-blue-700 transition-all duration-300 group-hover:scale-105 group-hover:border-[#071a2b] group-hover:bg-[#071a2b] group-hover:text-white">
-                <item.icon size={22} aria-hidden="true" />
+          {/* End (Left in RTL): Open Hairline-Divided 2x2 Grid */}
+          <div className="grid border-t border-border sm:grid-cols-2">
+            {ADVANTAGES.map((item, idx) => (
+              <div
+                key={item.title}
+                className={`border-b border-border py-8 sm:px-8 ${
+                  idx % 2 === 0 ? "sm:ps-0" : "sm:border-s sm:pe-0"
+                }`}
+              >
+                <item.icon
+                  size={20}
+                  strokeWidth={1.5}
+                  className="text-accent"
+                  aria-hidden="true"
+                />
+                <h3 className="mt-4 text-[18px] font-semibold leading-[1.4] text-ink">
+                  {item.title}
+                </h3>
+                <p className="mt-2.5 text-[14px] leading-8 text-ink-secondary sm:text-[15px]">
+                  {item.desc}
+                </p>
               </div>
-              <h3 className="mb-2 text-base font-bold text-[#071a2b] transition-colors duration-200 group-hover:text-blue-800">
-                {item.title}
-              </h3>
-              <p className="text-sm leading-7 text-slate-600">{item.desc}</p>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>

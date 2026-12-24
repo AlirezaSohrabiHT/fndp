@@ -9,7 +9,10 @@ import Footer from "./components/Footer";
 
 export default function App() {
   return (
-    <div dir="rtl" className="min-h-screen bg-[#f8fafc] selection:bg-blue-700 selection:text-white">
+    <div
+      dir="rtl"
+      className="min-h-screen bg-paper text-ink selection:bg-ink selection:text-dark-text"
+    >
       <Header />
       <main>
         <Hero />

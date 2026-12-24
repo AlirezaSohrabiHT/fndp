@@ -20,7 +20,7 @@ const FAQS = [
   },
   {
     q: "چگونه می‌توانیم دمو سامانه کدگذاری یا مشاوره پروژه دریافت کنیم؟",
-    a: "می‌توانید از طریق فرم درخواست مشاوره در همین صفحه یا تماس مستقیم با دفاتر مشهد (051-91098480) و تهران (021-91098480) با تیم فنی فرداد در ارتباط باشید.",
+    a: "می‌توانید از طریق تماس مستقیم با دفاتر مشهد (۰۵۱-۹۱۰۹۸۴۸۰) و تهران (۰۲۱-۹۱۰۹۸۴۸۰) در بخش تماس همین صفحه با تیم فنی فرداد در ارتباط باشید.",
   },
 ];
 
@@ -28,48 +28,52 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="mx-auto max-w-[2000px] px-6 pb-20 lg:px-10">
-      <div className="rounded-2xl border border-slate-200 bg-white p-8 lg:p-12">
-        <div className="mb-8 max-w-2xl">
-          <span className="text-xs font-semibold text-blue-700">پرسش‌های پرتکرار</span>
-          <h2 className="mt-1 text-2xl font-bold text-[#071a2b] sm:text-3xl">
-            سوالات متداول درباره فرداد و فرداد نیرو
+    <section
+      id="faq"
+      className="mx-auto max-w-[2000px] px-6 py-20 lg:px-10 lg:py-24"
+    >
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-16">
+        <div>
+          <h2 className="text-2xl font-semibold leading-[1.35] text-ink sm:text-3xl lg:text-4xl">
+            سوالات متداول
           </h2>
-          <p className="mt-2 text-sm leading-7 text-slate-600">
-            پاسخ به مهم‌ترین سوالات کارفرمایان، واحدهای GIS و پیمانکاران صنعت برق درباره خدمات و سامانه فرداد.
+          <p className="mt-4 max-w-md text-[15px] leading-8 text-ink-secondary">
+            پاسخ به مهم‌ترین سوالات کارفرمایان، واحدهای <bdi>GIS</bdi> و
+            پیمانکاران صنعت برق درباره خدمات و سامانه کدگذاری فرداد
           </p>
         </div>
 
-        <div className="divide-y divide-slate-200 border-y border-slate-200">
+        <div className="divide-y divide-border border-y border-border">
           {FAQS.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
-              <div key={item.q} className="py-1">
+              <div key={item.q}>
                 <button
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="group flex w-full cursor-pointer items-center justify-between gap-4 py-4 text-right transition-colors duration-200 hover:text-blue-800"
+                  className="flex w-full cursor-pointer items-center justify-between gap-4 py-6 text-start transition-colors duration-150 hover:text-accent"
                 >
-                  <span className="text-sm font-bold text-[#071a2b] group-hover:text-blue-800 sm:text-base">
+                  <span className="text-[16px] font-medium text-ink sm:text-[17px]">
                     {item.q}
                   </span>
                   <ChevronDown
                     size={18}
+                    strokeWidth={1.5}
                     aria-hidden="true"
-                    className={`shrink-0 text-slate-500 transition-transform duration-300 ${
-                      isOpen ? "rotate-180 text-blue-700" : ""
+                    className={`shrink-0 text-ink-muted transition-transform duration-200 motion-reduce:transition-none ${
+                      isOpen ? "rotate-180 text-accent" : ""
                     }`}
                   />
                 </button>
                 <div
                   aria-hidden={!isOpen}
-                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                  className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
                     isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <div className="pb-4 pl-8 text-sm leading-7 text-slate-600">
+                    <div className="pb-6 pe-8 text-[15px] leading-8 text-ink-secondary">
                       {item.a}
                     </div>
                   </div>
