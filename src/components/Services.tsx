@@ -1,4 +1,6 @@
 import { Check } from "lucide-react";
+import MagneticLink from "./MagneticLink";
+import Reveal from "./Reveal";
 import gisImg from "../assets/gis-analytics.jpg";
 import solarImg from "../assets/solar.jpg";
 import substationImg from "../assets/substation.jpg";
@@ -47,17 +49,16 @@ export default function Services() {
       id="services"
       className="mx-auto max-w-[2000px] px-6 py-20 lg:px-10 lg:py-24"
     >
-      <div className="mb-12 flex flex-col justify-between gap-4 border-b border-border pb-6 md:flex-row md:items-end">
-        <h2 className="text-2xl font-semibold leading-[1.35] text-ink sm:text-3xl lg:text-4xl">
-          خدمات تخصصی فرداد نیرو
-        </h2>
-        <p className="max-w-lg text-[15px] leading-7 text-ink-secondary">
-          راهکارهای نرم‌افزاری و مهندسی برای شرکت‌های توزیع نیروی برق، برق
-          منطقه‌ای و پیمانکاران اجرایی
-        </p>
-      </div>
+      <Reveal>
+        <div className="mb-12 border-b border-border pb-6">
+          <h2 className="text-2xl font-semibold leading-[1.35] text-ink sm:text-3xl lg:text-4xl">
+            خدمات تخصصی فرداد نیرو
+          </h2>
+        </div>
+      </Reveal>
 
       {/* Featured Row: Compact Proportional Image + Engineering Scope */}
+      <Reveal delay={80}>
       <article className="grid gap-8 border-b border-border pb-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:gap-12">
         <div className="overflow-hidden rounded-xl border border-border bg-surface-raised">
           <img
@@ -92,18 +93,28 @@ export default function Services() {
             ))}
           </ul>
 
-          <div className="mt-7">
-            <a
-              href="#products"
-              className="inline-flex h-11 items-center rounded-lg bg-ink px-5 text-[14px] font-medium text-dark-text transition-[background-color,transform] duration-150 hover:bg-ink-hover active:scale-[0.98] motion-reduce:transition-none"
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <MagneticLink
+              href="https://fardadniroo.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-11 items-center rounded-lg bg-ink px-5 text-[14px] font-medium text-dark-text transition-[background-color,transform] duration-200 ease-out hover:bg-ink-hover active:scale-[0.98] motion-reduce:transition-none"
             >
               مشاهده سامانه کدگذاری
+            </MagneticLink>
+            <a
+              href="#contact"
+              className="inline-flex h-11 items-center rounded-lg border border-border-strong bg-surface px-5 text-[14px] font-medium text-ink transition-[background-color,border-color,transform] duration-150 hover:bg-surface-raised active:scale-[0.98] motion-reduce:transition-none"
+            >
+              تماس با ما
             </a>
           </div>
         </div>
       </article>
+      </Reveal>
 
       {/* Secondary Row: Compact Side-by-Side Media & Deliverables */}
+      <Reveal delay={120}>
       <div className="mt-14 grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
         {SECONDARY_SERVICES.map((service) => (
           <article key={service.title} className="flex flex-col justify-between">
@@ -149,6 +160,7 @@ export default function Services() {
           </article>
         ))}
       </div>
+      </Reveal>
     </section>
   );
 }

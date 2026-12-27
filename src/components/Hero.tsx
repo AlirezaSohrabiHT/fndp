@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import MagneticLink from "./MagneticLink";
 import solarPoster from "../assets/solar.jpg";
 import substationPoster from "../assets/substation.jpg";
 import gisPoster from "../assets/gis-analytics.jpg";
@@ -171,12 +172,12 @@ export default function Hero() {
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
-            <a
+            <MagneticLink
               href="#products"
-              className="inline-flex h-12 items-center rounded-lg bg-dark-text px-6 text-[15px] font-medium text-ink transition-[background-color,transform] duration-150 hover:bg-surface active:scale-[0.98] motion-reduce:transition-none"
+              className="inline-flex h-12 items-center rounded-lg bg-dark-text px-6 text-[15px] font-medium text-ink transition-[background-color,transform] duration-200 ease-out hover:bg-surface active:scale-[0.98] motion-reduce:transition-none"
             >
               آشنایی با سامانه کدگذاری
-            </a>
+            </MagneticLink>
             <a
               href="#contact"
               className="inline-flex h-12 items-center rounded-lg border border-border-dark-strong bg-ink-raised px-6 text-[15px] font-medium text-dark-text transition-[background-color,border-color,transform] duration-150 hover:bg-ink-hover active:scale-[0.98] motion-reduce:transition-none"

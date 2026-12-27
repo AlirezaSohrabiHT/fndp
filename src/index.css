@@ -143,7 +143,26 @@
   font-variant-numeric: tabular-nums;
 }
 
+@keyframes slideFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-in {
+  animation: slideFadeIn 0.35s var(--ease-ui) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .animate-slide-in {
+    animation: none;
+  }
+
   html {
     scroll-behavior: auto;
   }
