@@ -43,6 +43,29 @@ const SECONDARY_SERVICES = [
   },
 ];
 
+const ADDITIONAL_CAPABILITIES = [
+  {
+    title: "نرم‌افزارهای سفارش مشتری و فناوری اطلاعات",
+    desc: "تحلیل، طراحی، تولید، استقرار و پشتیبانی سامانه‌های نرم‌افزاری و سخت‌افزاری و اجرای طرح‌های جامع فناوری اطلاعات.",
+  },
+  {
+    title: "اتوماسیون، کنترل و مانیتورینگ صنعتی",
+    desc: "طراحی و اجرای سیستم‌های کنترل و مانیتورینگ نیروگاه‌ها، شبکه‌های برق و واحدهای صنعتی.",
+  },
+  {
+    title: "تأسیسات برقی و سیستم‌های روشنایی",
+    desc: "اجرای تأسیسات برقی ساختمان‌ها، کارخانجات و صنایع و نصب سیستم‌های روشنایی معابر، بزرگراه‌ها، تونل‌ها و فضاهای ورزشی.",
+  },
+  {
+    title: "انواع نیروگاه‌ها و خدمات فنی و آزمایشگاهی",
+    desc: "مطالعات امکان‌سنجی، مشاوره، ساخت و راه‌اندازی نیروگاه‌های حرارتی، آبی، بادی و خورشیدی همراه با خدمات آزمایشگاهی صنعت برق.",
+  },
+  {
+    title: "تأمین تجهیزات و حضور در مناقصه‌ها",
+    desc: "تأمین و واردات تجهیزات تخصصی برق و انرژی، مشارکت فنی در پروژه‌های داخلی و خارجی و شرکت در مناقصه‌ها.",
+  },
+];
+
 export default function Services() {
   return (
     <section
@@ -160,6 +183,42 @@ export default function Services() {
           </article>
         ))}
       </div>
+      </Reveal>
+      {/* Additional Capabilities Grid */}
+      <Reveal delay={160}>
+        <div className="mt-16 border-t border-border pt-12">
+          <div className="mb-8">
+            <h3 className="text-xl font-semibold leading-[1.4] text-ink sm:text-2xl">
+              سایر حوزه‌های فعالیت و توانمندی‌ها
+            </h3>
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {ADDITIONAL_CAPABILITIES.map((item) => (
+              <article
+                key={item.title}
+                className="rounded-xl border border-border bg-surface-raised p-6"
+              >
+                <div className="flex items-start gap-2.5">
+                  <Check
+                    size={16}
+                    strokeWidth={1.75}
+                    className="mt-1.5 shrink-0 text-accent"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <h4 className="text-[16px] font-semibold leading-7 text-ink">
+                      {item.title}
+                    </h4>
+                    <p className="mt-2 text-[14px] leading-7 text-ink-secondary">
+                      {item.desc}
+                    </p>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
       </Reveal>
     </section>
   );
