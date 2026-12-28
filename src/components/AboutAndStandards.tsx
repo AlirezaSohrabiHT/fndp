@@ -69,10 +69,6 @@ export default function AboutAndStandards() {
               </div>
 
               <div className="mt-8 space-y-3 border-t border-border pt-6 text-[14px]">
-                <div className="flex items-center justify-between gap-4 text-ink-muted line-through">
-                  <span>ورود دستی در اکسل</span>
-                  <span>خطاپذیر و زمان‌بر</span>
-                </div>
                 <div className="flex items-center justify-between gap-4 font-semibold text-ink">
                   <span>اعتبارسنجی خودکار فرداد</span>
                   <span className="tabular-nums text-accent">کاهش ۹۰٪ خطا</span>
