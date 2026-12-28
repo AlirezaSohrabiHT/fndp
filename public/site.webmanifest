@@ -1,0 +1,21 @@
+{
+  "name": "فرداد | شرکت فرداد نیرو داده پردازان",
+  "short_name": "فرداد نیرو",
+  "description": "طراحی نرم‌افزارهای GIS صنعت برق، سامانه کدگذاری آنلاین تجهیزات توانیر، نیروگاه‌های خورشیدی و پست‌های فوق‌توزیع.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#142433",
+  "theme_color": "#142433",
+  "icons": [
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
